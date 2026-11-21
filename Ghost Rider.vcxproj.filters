@@ -21,19 +21,28 @@
     <ClInclude Include="mygraphics.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Highscores.h">
+    <ClInclude Include="globalvariables.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Instructions.h">
+    <ClInclude Include="gamemenus.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Playgame.h">
+    <ClInclude Include="gamegraphics.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Settings.h">
+    <ClInclude Include="items.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="constantvariables.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="gamefunctions.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="scores.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="traffic.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
@@ -44,23 +53,29 @@
     <ClCompile Include="mygraphics.cpp">
       <Filter>Resource Files</Filter>
     </ClCompile>
-    <ClCompile Include="main.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Highscores.cpp">
+    <ClCompile Include="gamemenus.cpp">
       <Filter>Resource Files</Filter>
     </ClCompile>
-    <ClCompile Include="Instructions.cpp">
+    <ClCompile Include="items.cpp">
       <Filter>Resource Files</Filter>
     </ClCompile>
-    <ClCompile Include="Playgame.cpp">
+    <ClCompile Include="traffic.cpp">
       <Filter>Resource Files</Filter>
     </ClCompile>
-    <ClCompile Include="Settings.cpp">
+    <ClCompile Include="gamegraphics.cpp">
       <Filter>Resource Files</Filter>
     </ClCompile>
     <ClCompile Include="gamefunctions.cpp">
       <Filter>Resource Files</Filter>
+    </ClCompile>
+    <ClCompile Include="scores.cpp">
+      <Filter>Resource Files</Filter>
+    </ClCompile>
+    <ClCompile Include="globalvariables.cpp">
+      <Filter>Resource Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

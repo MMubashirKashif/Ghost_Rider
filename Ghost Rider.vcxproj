@@ -123,23 +123,28 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="constantvariables.h" />
     <ClInclude Include="gamefunctions.h" />
-    <ClInclude Include="Highscores.h" />
-    <ClInclude Include="Instructions.h" />
+    <ClInclude Include="gamegraphics.h" />
+    <ClInclude Include="gamemenus.h" />
+    <ClInclude Include="globalvariables.h" />
+    <ClInclude Include="items.h" />
     <ClInclude Include="myconsole.h" />
     <ClInclude Include="mygraphics.h" />
-    <ClInclude Include="Playgame.h" />
-    <ClInclude Include="Settings.h" />
+    <ClInclude Include="scores.h" />
+    <ClInclude Include="traffic.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="gamefunctions.cpp" />
-    <ClCompile Include="Highscores.cpp" />
-    <ClCompile Include="Instructions.cpp" />
+    <ClCompile Include="gamegraphics.cpp" />
+    <ClCompile Include="gamemenus.cpp" />
+    <ClCompile Include="globalvariables.cpp" />
+    <ClCompile Include="items.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="myconsole.cpp" />
     <ClCompile Include="mygraphics.cpp" />
-    <ClCompile Include="Playgame.cpp" />
-    <ClCompile Include="Settings.cpp" />
+    <ClCompile Include="scores.cpp" />
+    <ClCompile Include="traffic.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
