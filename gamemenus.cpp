@@ -69,6 +69,7 @@ void pausemenu()
 
 void overmenu()
 {
+    losingsound();
     char line[80];
     int key = 0, done = 0;
     savescore();

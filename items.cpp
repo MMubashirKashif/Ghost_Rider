@@ -2,6 +2,7 @@
 #include "constantvariables.h"
 #include "globalvariables.h"
 #include "items.h"
+#include"gamefunctions.h"
 
 void spawnitem()
 {
@@ -32,13 +33,15 @@ void moveitems()
             {
                 if (itemtype[i] == 0)
                 {
-                    fuel = fuel + 30;
+                    fuel = fuel + 20;
                     if (fuel > 100) fuel = 100;
+                    pickupsound();
                 }
                 else
                 {
-                    nitro = nitro + 50;
+                    nitro = nitro + 10;
                     if (nitro > 100) nitro = 100;
+                    pickupsound();
                 }
                 score = score + 25; itemactive[i] = 0;
             }

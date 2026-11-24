@@ -9,7 +9,6 @@ int main()
 {
     int choice;
     srand(1);
-    SetWindowTitle((char*)"2D Ghost Rider");
     SetWindowSize(120, 40);
     while (true)
     {

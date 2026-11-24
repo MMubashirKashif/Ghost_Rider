@@ -7,7 +7,25 @@
 #include "items.h"
 #include "gamemenus.h"
 #include "gamefunctions.h"
-
+void winningsound() {
+    Beep(523, 200);
+    Beep(659, 200);
+    Beep(784, 200);
+    Beep(1047, 500);
+}
+void losingsound() {
+    Beep(250 , 250);
+    Beep(250, 250);
+    Beep(250, 250);
+    Beep(494, 400);
+    Beep(466, 400);
+    Beep(440, 400);
+    Beep(100, 900);
+}
+void pickupsound() {
+    Beep(988, 60);
+    Beep(1320, 120);
+}
 void numtext(char text[], int value)
 {
     char digits[12];
@@ -138,6 +156,12 @@ void updategame(int key)
     else if ((key == 'D' || key == 'd' || key == RIGHTKEY) && bikelane < 2) bikelane++;
     if ((key == 'N' || key == 'n') && nitro > 0)
     {
+        Beep(2400, 15);
+        Beep(2900, 15);
+        for (int i = 500; i <= 1700; i = i + 150) {
+            Beep(i, 10);
+        }
+        Beep(2200, 50);
         speed = speed + 25;
         if (speed > 220) speed = 220;
         nitro = nitro - 15;
