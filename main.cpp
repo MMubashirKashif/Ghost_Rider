@@ -7,8 +7,8 @@
 
 int main()
 {
-    int choice;
-    srand(1);
+    char choice;
+    
     SetWindowSize(120, 40);
     while (true)
     {
@@ -27,7 +27,7 @@ int main()
         else if (choice == '3') helpmenu();
         else if (choice == '4') showscores();
         else if (choice == '5') break;
-        Sleep(20);
+        Sleep(500);
     }
     return 0;
 }

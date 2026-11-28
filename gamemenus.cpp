@@ -37,7 +37,7 @@ void setmenu()
             writeat(35, 16, "Current Speed Unit = Mile/h");
         }
 
-        Sleep(20);
+        Sleep(300);
     }
 }
 
