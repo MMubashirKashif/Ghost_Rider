@@ -56,13 +56,20 @@ void helpmenu()
 void pausemenu()
 {
     int key = 0, done = 0;
-    ClearScreen(); writeat(45, 10, "Game Paused");
-    writeat(37, 14, "ENTER - Resume"); writeat(37, 16, "ESC - End Game");
+    ClearScreen(); 
+    writeat(45, 10, "Game Paused");
+    writeat(37, 14, "ENTER - Resume"); 
+    writeat(37, 16, "ESC - End Game");
     while (done == 0)
     {
         key = CheckKeyPressed(25);
-        if (key == VK_RETURN) done = 1;
-        else if (key == ESCKEY) { gameover = 1; done = 1; }
+        if (key == VK_RETURN) 
+            done = 1;
+        else if (key == ESCKEY) 
+        {
+            gameover = 1;
+            done = 1;
+        }
         Sleep(15);
     }
 }
@@ -76,12 +83,17 @@ void overmenu()
     while (done == 0)
     {
         ClearScreen(); writeat(42, 8, "Game Over");
-        makeline(line, "Final Score = ", score, ""); writeat(38, 12, line);
-        makeline(line, "Distance = ", dist, " METRES"); writeat(38, 14, line);
-        writeat(35, 19, "ENTER - Main Menu"); writeat(35, 21, "H - High Scores");
+        makeline(line, "Final Score = ", score, ""); 
+        writeat(38, 12, line);
+        makeline(line, "Distance = ", dist, " METRES"); 
+        writeat(38, 14, line);
+        writeat(35, 19, "ENTER - Main Menu"); 
+        writeat(35, 21, "H - High Scores");
         key = CheckKeyPressed(25);
-        if (key == VK_RETURN) done = 1;
-        else if (key == 'H' || key == 'h') showscores();
+        if (key == VK_RETURN)
+            done = 1;
+        else if (key == 'H' || key == 'h') 
+            showscores();
         Sleep(15);
     }
 }

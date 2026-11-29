@@ -131,7 +131,8 @@ void drawcars()
         if (caractive[i] == 1)
         {
             x = lanex[carlane[i]];
-            if (cartype[i] == 0) drawcar(x, cary[i], carcolor[i]);
+            if (cartype[i] == 0) 
+                drawcar(x, cary[i], carcolor[i]);
             else
             {
                 bufrect(x - 30, cary[i], x + 30, cary[i] + 85, black, RGB(190, 110, 25));
@@ -159,11 +160,14 @@ void drawhud()
 {
     char line[80];
     int shown = speed;
-    if (unit == 1) shown = speed * 621 / 1000;
+    if (unit == 1)
+        shown = speed * 621 / 1000;
     makeline(line, "Score = ", score, "");
     buftext(15, 12, 20, line, white, RGB(8, 12, 22));
-    if (unit == 0) makeline(line, "Speed = ", shown, " km/h");
-    else makeline(line, "Speed = ", shown, " mph");
+    if (unit == 0)
+        makeline(line, "Speed = ", shown, " km/h");
+    else 
+        makeline(line, "Speed = ", shown, " mph");
     buftext(220, 12, 20, line, yellow, RGB(8, 12, 22));
     makeline(line, "Fuel = ", fuel, "%");
     buftext(450, 12, 20, line, green, RGB(8, 12, 22));
