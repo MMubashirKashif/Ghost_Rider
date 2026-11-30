@@ -51,7 +51,7 @@ void movecars()
     {
         if (caractive[i] == 1)
         {
-            cary[i] = cary[i] + movement;
+            cary[i] = cary[i] + movement/10;
             if (carpassed[i] == 0 && cary[i] > playery + 55)
             {
                 carpassed[i] = 1; 
@@ -61,7 +61,7 @@ void movecars()
                     score = score + combo * 2;
             }
             if (cary[i] > screenh)
-                caractive[i] = 0;
+             caractive[i] = 0;
         }
     }
 }
