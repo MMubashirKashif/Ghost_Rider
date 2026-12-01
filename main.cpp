@@ -8,7 +8,7 @@
 int main()
 {
     char choice;
-    
+
     SetWindowSize(120, 40);
     while (true)
     {
@@ -18,15 +18,13 @@ int main()
         writeat(35, 9, "==========================================");
         writeat(43, 13, "1 Play Game");
         writeat(43, 15, "2 Settings");
-        writeat(43, 17, "3 Instructions");
-        writeat(43, 19, "4 High Scores");
-        writeat(43, 21, "5 Exit");
+        writeat(43, 17, "3 High Scores");
+        writeat(43, 20, "4 Exit");
         choice = CheckKeyPressed(30);
         if (choice == '1') playgame();
         else if (choice == '2') setmenu();
-        else if (choice == '3') helpmenu();
-        else if (choice == '4') showscores();
-        else if (choice == '5') break;
+        else if (choice == '3') showscores();
+        else if (choice == '4') break;
         Sleep(500);
     }
     return 0;

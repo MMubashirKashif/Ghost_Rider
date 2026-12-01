@@ -40,19 +40,6 @@ void setmenu()
         Sleep(300);
     }
 }
-
-void helpmenu()
-{
-    ClearScreen(); writeat(40, 4, "How to play");
-    writeat(25, 8, "A / Left Arrow  = Move Left");
-    writeat(25, 10, "D / Right Arrow = Move Right");
-    writeat(25, 12, "W / Up Arrow = Accelerate");
-    writeat(25, 14, "S / Down Arrow = Brake");
-    writeat(25, 16, "N = Use Nitrous");
-    writeat(25, 20, "ESC = Pause");
-    writeat(30, 25, "Press any key to return"); waitkey();
-}
-
 void pausemenu()
 {
     int key = 0, done = 0;

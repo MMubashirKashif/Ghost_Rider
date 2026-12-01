@@ -1,4 +1,4 @@
- #include <windows.h>
+#include <windows.h>
 #include "myconsole.h"
 #include "constantvariables.h"
 #include "globalvariables.h"
@@ -8,6 +8,12 @@
 #include "gamemenus.h"
 #include "gamefunctions.h"
 
+DWORD nitroStartTime = 0;
+bool nitroActive = false;
+void lessnitrosound()
+{
+    Beep(350, 120);
+}
 void nitrosound() {
     Beep(2000, 50);
     
@@ -76,8 +82,8 @@ void makeline(char line[], const char first[], int number, const char last[])
     while (numstr[j] != '\0') 
     {
         line[i] = numstr[j]; 
-    i++;
-    j++; 
+        i++;
+        j++; 
     }
     j = 0;
     while (last[j] != '\0')
@@ -120,6 +126,8 @@ void initgame()
     safetime = 90; invtime = 0;
     carclock = 0; itemclock = 0; fuelclock = 0;
     roadoff = 0; combo = 0; gameover = 0;
+    nitroStartTime = 0;
+    nitroActive = false;
     clearobjs();
 }
 
@@ -151,7 +159,7 @@ void checkcrash()
 
     fuelclock++;
 
-    if (fuelclock >= 45)
+    if (fuelclock >= 10)
     {
         fuel--;
         fuelclock = 0;
@@ -167,33 +175,57 @@ void checkcrash()
 void updategame(int key)
 {
     int maxspeed = 180;
-    if (diff == 0) maxspeed = 150;
-    else if (diff == 2) maxspeed = 210;
+    bool nitroEnded = false;
 
-    if (key == 'W' || key == 'w' || key == UPKEY)
+    if (nitroActive && (DWORD)(GetTickCount() - nitroStartTime) >= 3000)
     {
-        speed = speed + 5;
-        if (speed > maxspeed) speed = maxspeed;
-    }
-    else if (key == 'S' || key == 's' || key == DOWNKEY)
-    {
-        speed = speed - 10;
-        if (speed < 0) speed = 0;
+        nitroActive = false;
+        speed = 180;
+        nitroEnded = true;
     }
 
-    if ((key == 'A' || key == 'a' || key == LEFTKEY) && bikelane > 0) 
+    if (nitroActive)
+    {
+        if (key == 'S' || key == 's' || key == DOWNKEY)
+        {
+            nitroActive = false;
+            speed = 180;
+            nitroEnded = true;
+        }
+    }
+    else if (!nitroEnded)
+    {
+        if (key == 'W' || key == 'w' || key == UPKEY)
+        {
+            speed = speed + 5;
+            if (speed > maxspeed) speed = maxspeed;
+        }
+        else if (key == 'S' || key == 's' || key == DOWNKEY)
+        {
+            speed = speed - 10;
+            if (speed < 0) speed = 0;
+        }
+    }
+
+    if ((key == 'A' || key == 'a' || key == LEFTKEY) && bikelane > 0)
         bikelane--;
     else if ((key == 'D' || key == 'd' || key == RIGHTKEY) && bikelane < 2)
         bikelane++;
-    if ((key == 'N' || key == 'n') && nitro > 0)
+
+    if ((key == 'N' || key == 'n'))
     {
-        nitrosound();
-        speed = speed + 25;
-        if (speed > 220) 
+        if (nitro >= 20)
+        {
+            nitrosound();
             speed = 220;
-        nitro = nitro - 10;
-        if (nitro < 0)
-            nitro = 0;
+            nitroStartTime = GetTickCount();
+            nitroActive = true;
+            nitro = nitro - 20;
+        }
+        else
+        {
+            lessnitrosound();
+        }
     }
 
     updatefuel();
@@ -201,10 +233,11 @@ void updategame(int key)
         safetime--;
     if (invtime > 0) 
         invtime--;
-    roadoff = (roadoff+speed);
+    roadoff = roadoff+(speed/8);
     dist = dist + speed / 25;
     if (speed >= 100)
         score++;
+
     spawncar(); movecars(); spawnitem(); moveitems(); checkcrash();
 }
 

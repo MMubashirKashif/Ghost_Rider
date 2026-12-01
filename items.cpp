@@ -6,21 +6,72 @@
 
 void spawnitem()
 {
-    int i = 0;
-    itemclock++;
-    if (itemclock >= 100)
+    int i = 0, j, lane, candidate, carHeight, blocked;
+    int position;
+    const int itemSpawnY = 110;
+    const int safetyGap = 45;
+    static int dropCycle = 0;
+
+    if (itemclock < 100)
+        itemclock++;
+
+    if (itemclock < 100)
+        return;
+
+    while (i < maxitems && itemactive[i] == 1)
+        i++;
+
+    if (i == maxitems)
+        return;
+
+    lane = -1;
+    candidate = rand() % 3;
+
+    for (int offset = 0; offset < 3; offset++)
     {
-        itemclock = 0;
-        while (i < maxitems && itemactive[i] == 1) 
-            i++;
-        if (i < maxitems)
+        int testLane = (candidate + offset) % 3;
+        blocked = 0;
+
+        for (j = 0; j < maxcars; j++)
         {
-            itemlane[i] = rand() % 3; 
-            itemy[i] = 110;
-            itemtype[i] = rand() % 2;
-            itemactive[i] = 1;
+            if (caractive[j] == 1 && carlane[j] == testLane)
+            {
+                if (cartype[j] == 1)
+                    carHeight = 85;
+                else
+                    carHeight = 65;
+
+                if (cary[j] < itemSpawnY + 27 + safetyGap &&
+                    cary[j] + carHeight > itemSpawnY - safetyGap)
+                {
+                    blocked = 1;
+                    break;
+                }
+            }
+        }
+
+        if (!blocked)
+        {
+            lane = testLane;
+            break;
         }
     }
+
+    if (lane == -1)
+        return;
+
+    itemclock = 0;
+    itemlane[i] = lane;
+    itemy[i] = itemSpawnY;
+
+    position = dropCycle % 10;
+    if (position == 2 || position == 5 || position == 8)
+        itemtype[i] = 1;
+    else
+        itemtype[i] = 0;
+
+    dropCycle++;
+    itemactive[i] = 1;
 }
 
 void moveitems()
@@ -37,15 +88,15 @@ void moveitems()
             {
                 if (itemtype[i] == 0)
                 {
-                    fuel = fuel + 20;
-                    if (fuel > 100) 
+                    fuel = fuel + 15;
+                    if (fuel > 100)
                         fuel = 100;
                     pickupsound();
                 }
                 else
                 {
-                    nitro = nitro + 25;
-                    if (nitro > 100) 
+                    nitro = nitro + 10;
+                    if (nitro > 100)
                         nitro = 100;
                     pickupsound();
                 }

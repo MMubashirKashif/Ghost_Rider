@@ -14,5 +14,6 @@ void updatefuel();
 void updategame(int key);
 void playgame();
 void pickupsound();
+void lessnitrosound();
 
 #endif

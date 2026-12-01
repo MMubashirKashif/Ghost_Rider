@@ -58,22 +58,28 @@ void bufellipse(int x1, int y1, int x2, int y2, COLORREF linecolor, COLORREF fil
 
 void buftext(int x, int y, int ht, const char str[], COLORREF textcolor, COLORREF backcolor)
 {
-    WCHAR wstr[20] = {0};
+    WCHAR wstr[160] = { 0 };
     RECT box;
     HFONT font;
     HGDIOBJ oldfont;
     int i;
-    for (i = 0; i < 19 && str[i] != '\0'; i++) wstr[i] = str[i];
+
+    for (i = 0; i < 159 && str[i] != '\0'; i++)
+        wstr[i] = (WCHAR)str[i];
+
     box.left = x;
     box.top = y;
-    box.right = x + ht;
+    box.right = screenw;
     box.bottom = y + ht;
-    font = CreateFontW(ht, 0, 0, 0, FW_DONTCARE, FALSE, TRUE, FALSE, DEFAULT_CHARSET, OUT_OUTLINE_PRECIS,
-                       CLIP_DEFAULT_PRECIS, 1, VARIABLE_PITCH, L"Impact");
+
+    font = CreateFontW(ht, 0, 0, 0, FW_DONTCARE, FALSE, FALSE, FALSE,
+        DEFAULT_CHARSET, OUT_OUTLINE_PRECIS, CLIP_DEFAULT_PRECIS, 1,
+        VARIABLE_PITCH, L"Impact");
+
     oldfont = SelectObject(backdc, font);
     SetTextColor(backdc, textcolor);
     SetBkColor(backdc, backcolor);
-    DrawTextW(backdc, wstr, -1, &box, DT_TOP | DT_NOCLIP);
+    DrawTextW(backdc, wstr, -1, &box, DT_TOP | DT_SINGLELINE | DT_NOCLIP);
     SelectObject(backdc, oldfont);
     DeleteObject(font);
 }
@@ -117,7 +123,7 @@ void drawroad()
     bufrect(695, 105, 700, screenh, white, white);
     for (i = 0; i < 8; i++)
     {
-        y = 105 + ((i * 95 + roadoff) % 535);
+        y = 105 + ((i * 95 + roadoff) % 760);
         bufrect(405, y, 411, y + 43, yellow, yellow);
         bufrect(555, y, 561, y + 43, yellow, yellow);
     }
@@ -131,7 +137,7 @@ void drawcars()
         if (caractive[i] == 1)
         {
             x = lanex[carlane[i]];
-            if (cartype[i] == 0) 
+            if (cartype[i] == 0)
                 drawcar(x, cary[i], carcolor[i]);
             else
             {
@@ -160,23 +166,44 @@ void drawhud()
 {
     char line[80];
     int shown = speed;
+    COLORREF hudback = RGB(8, 12, 22);
+
     if (unit == 1)
         shown = speed * 621 / 1000;
+
     makeline(line, "Score = ", score, "");
-    buftext(15, 12, 20, line, white, RGB(8, 12, 22));
+    buftext(15, 12, 20, line, white, hudback);
+
     if (unit == 0)
         makeline(line, "Speed = ", shown, " km/h");
-    else 
+    else
         makeline(line, "Speed = ", shown, " mph");
-    buftext(220, 12, 20, line, yellow, RGB(8, 12, 22));
+    buftext(220, 12, 20, line, yellow, hudback);
+
     makeline(line, "Fuel = ", fuel, "%");
-    buftext(450, 12, 20, line, green, RGB(8, 12, 22));
+    buftext(450, 12, 20, line, green, hudback);
+
     makeline(line, "Nitro = ", nitro, "%");
-    buftext(650, 12, 20, line, yellow, RGB(8, 12, 22));
+    buftext(650, 12, 20, line, yellow, hudback);
+
     makeline(line, "Distance =  ", dist, " m");
-    buftext(15, 48, 18, line, white, RGB(8, 12, 22));
+    buftext(15, 48, 18, line, white, hudback);
+
     if (safetime > 0 || invtime > 0)
-        buftext(700, 48, 18, (char*)"Safe Mode", red, RGB(8, 12, 22));
+        buftext(700, 48, 18, (char*)"Safe Mode", red, hudback);
+
+    bufrect(0, 582, screenw, screenh, hudback, hudback);
+    bufrect(0, 582, screenw, 584, RGB(90, 155, 205), RGB(90, 155, 205));
+
+    bufrect(18, 588, 38, 608, white, green);
+    buftext(46, 586, 20, (char*)"GREEN SQUARE: FUEL PICKUP", white, hudback);
+
+    bufellipse(320, 588, 340, 608, white, yellow);
+    buftext(348, 586, 20, (char*)"YELLOW CIRCLE: NITRO PICKUP", white, hudback);
+
+    buftext(18, 613, 20,
+        (char*)"STEER: A/D or Left/Right Arrows     |      ACCELERATE: W/Up Arrow       |       BRAKE: S/Down Arrow     |    N: Nitro       |       ESC: Pause",
+        white, hudback);
 }
 
 void drawgame()
