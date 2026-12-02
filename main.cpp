@@ -4,28 +4,52 @@
 #include "gamefunctions.h"
 #include "scores.h"
 #include "gamemenus.h"
+#include "gamegraphics.h"
 
+// Maximizes the console window while preserving its normal title bar and borders.
+// It asks Windows to use the available work area without changing the window's styles.
+void maximizegamewindow()
+{
+    HWND window = GetConsoleWindow();
+    ShowWindow(window, SW_MAXIMIZE);
+}
+
+// Runs the lobby menu and dispatches gameplay, bike shop, scores, settings, credits, and exit.
+// It redraws the road-themed lobby, starts music outside gameplay, and routes number keys to screens.
 int main()
 {
-    char choice;
+    int choice;
 
     SetWindowSize(120, 40);
+    maximizegamewindow();
+    showcursor(false);
     while (true)
     {
-        ClearScreen();
-        writeat(35, 5, "==========================================");
-        writeat(42, 7, "2D Ghost Rider");
-        writeat(35, 9, "==========================================");
-        writeat(43, 13, "1 Play Game");
-        writeat(43, 15, "2 Settings");
-        writeat(43, 17, "3 High Scores");
-        writeat(43, 20, "4 Exit");
-        choice = CheckKeyPressed(30);
-        if (choice == '1') playgame();
-        else if (choice == '2') setmenu();
+        lobbysound();
+        drawlobby();
+        choice = CheckKeyPressed(100);
+
+        if (choice == '1')
+        {
+            stoplobbysound();
+            playgame();
+        }
+        else if (choice == '2')
+        {
+            drawbikeshop();
+            waitkey();
+        }
         else if (choice == '3') showscores();
-        else if (choice == '4') break;
-        Sleep(500);
+        else if (choice == '4') setmenu();
+        else if (choice == '5')
+        {
+            drawcredits();
+            waitkey();
+        }
+        else if (choice == '6') break;
     }
+
+    stoplobbysound();
+    showcursor(true);
     return 0;
 }

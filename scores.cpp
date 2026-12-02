@@ -6,6 +6,8 @@
 
 using namespace std;
 
+// Loads score records and keeps the five highest values for each valid difficulty level.
+// It zeroes the table, reads level/value pairs, validates levels, and inserts each value in rank order.
 void loadscores(int scores[3][5])
 {
     int i, j, level, value;
@@ -32,6 +34,8 @@ void loadscores(int scores[3][5])
     input.close();
 }
 
+// Inserts the current score into its difficulty ranking and rewrites the score file.
+// It loads rankings, shifts lower entries to insert the score, then writes positive scores for all levels.
 void savescore()
 {
     int scores[3][5], i, j, level;
@@ -54,6 +58,8 @@ void savescore()
     output.close();
 }
 
+// Loads and displays the top five scores for each difficulty, then waits for a key.
+// It loads rankings, writes each level's five rows at fixed screen positions, and waits for input.
 void showscores()
 {
     int scores[3][5], level, i;

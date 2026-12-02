@@ -4,7 +4,10 @@
 #include "gamefunctions.h"
 #include "scores.h"
 #include "gamemenus.h"
+#include "gamegraphics.h"
 
+// Displays settings and updates difficulty or speed units until Enter is pressed.
+// It polls menu keys, updates global settings, redraws the current selections, and sleeps between checks.
 void setmenu()
 {
     int key = 0, done = 0;
@@ -40,15 +43,15 @@ void setmenu()
         Sleep(300);
     }
 }
+
+// Pauses gameplay until Enter resumes or Escape marks the game as over.
+// It displays pause choices and polls input until it resumes or sets gameover on Escape.
 void pausemenu()
 {
     int key = 0, done = 0;
-    ClearScreen(); 
-    writeat(45, 10, "Game Paused");
-    writeat(37, 14, "ENTER - Resume"); 
-    writeat(37, 16, "ESC - End Game");
     while (done == 0)
     {
+        drawpausemenu();
         key = CheckKeyPressed(25);
         if (key == VK_RETURN) 
             done = 1;
@@ -61,21 +64,16 @@ void pausemenu()
     }
 }
 
+// Saves the final score and displays game-over options until the player returns.
+// It saves once, redraws the result screen, and handles Enter or the high-score key in a loop.
 void overmenu()
 {
     losingsound();
-    char line[80];
     int key = 0, done = 0;
     savescore();
     while (done == 0)
     {
-        ClearScreen(); writeat(42, 8, "Game Over");
-        makeline(line, "Final Score = ", score, ""); 
-        writeat(38, 12, line);
-        makeline(line, "Distance = ", dist, " METRES"); 
-        writeat(38, 14, line);
-        writeat(35, 19, "ENTER - Main Menu"); 
-        writeat(35, 21, "H - High Scores");
+        drawgameover(score, dist);
         key = CheckKeyPressed(25);
         if (key == VK_RETURN)
             done = 1;

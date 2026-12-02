@@ -5,6 +5,8 @@ void numtext(char text[], int value);
 void makeline(char line[], const char first[], int number, const char last[]);
 void writeat(int x, int y, const char text[]);
 void waitkey();
+void lobbysound();
+void stoplobbysound();
 void nitrosound();
 void losingsound();
 void clearobjs();

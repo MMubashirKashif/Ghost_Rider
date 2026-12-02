@@ -4,6 +4,8 @@
 #include "items.h"
 #include"gamefunctions.h"
 
+// Periodically creates a pickup in a lane clear of nearby traffic and cycles its type.
+// It waits for the spawn counter, finds a free slot and safe lane, then assigns type and position.
 void spawnitem()
 {
     int i = 0, j, lane, candidate, carHeight, blocked;
@@ -74,6 +76,8 @@ void spawnitem()
     itemactive[i] = 1;
 }
 
+// Advances active pickups, removes missed ones, and awards fuel, nitro, and score on collection.
+// It moves each active item at speed/15 to match traffic, then collects or removes it and clamps rewards.
 void moveitems()
 {
     int i;
@@ -81,7 +85,7 @@ void moveitems()
     {
         if (itemactive[i] == 1)
         {
-            itemy[i] = itemy[i] + speed /30;
+            itemy[i] = itemy[i] + speed / 15;
             if (itemy[i] > screenh)
                 itemactive[i] = 0;
             else if (itemlane[i] == bikelane && itemy[i] + 27 >= playery - 30 && itemy[i] <= playery + 45)
