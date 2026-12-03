@@ -123,7 +123,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="cheats.h" />
     <ClInclude Include="constantvariables.h" />
+    <ClInclude Include="gamecustomizations.h" />
     <ClInclude Include="gamefunctions.h" />
     <ClInclude Include="gamegraphics.h" />
     <ClInclude Include="gamemenus.h" />
@@ -135,6 +137,9 @@
     <ClInclude Include="traffic.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="cheats.cpp" />
+    <ClCompile Include="constantvariables.cpp" />
+    <ClCompile Include="gamecustomizations.cpp" />
     <ClCompile Include="gamefunctions.cpp" />
     <ClCompile Include="gamegraphics.cpp" />
     <ClCompile Include="gamemenus.cpp" />
@@ -145,6 +150,9 @@
     <ClCompile Include="mygraphics.cpp" />
     <ClCompile Include="scores.cpp" />
     <ClCompile Include="traffic.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="highscores.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

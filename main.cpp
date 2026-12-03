@@ -5,17 +5,17 @@
 #include "scores.h"
 #include "gamemenus.h"
 #include "gamegraphics.h"
+#include "gamecustomizations.h"
+#include "cheats.h"
 
-// Maximizes the console window while preserving its normal title bar and borders.
-// It asks Windows to use the available work area without changing the window's styles.
+// Maximizes the console window with its normal title bar and borders by asking Windows to use the available work area.
 void maximizegamewindow()
 {
     HWND window = GetConsoleWindow();
     ShowWindow(window, SW_MAXIMIZE);
 }
 
-// Runs the lobby menu and dispatches gameplay, bike shop, scores, settings, credits, and exit.
-// It redraws the road-themed lobby, starts music outside gameplay, and routes number keys to screens.
+// Runs the lobby menu, redraws its theme, starts music outside gameplay, and dispatches number-key choices to game screens.
 int main()
 {
     int choice;
@@ -25,21 +25,15 @@ int main()
     showcursor(false);
     while (true)
     {
-        lobbysound();
         drawlobby();
         choice = CheckKeyPressed(100);
 
-        if (choice == '1')
-        {
-            stoplobbysound();
-            playgame();
-        }
-        else if (choice == '2')
-        {
-            drawbikeshop();
-            waitkey();
-        }
-        else if (choice == '3') showscores();
+        if (processlobbycheatkey(choice))
+            continue;
+
+        if (choice == '1')playgame();
+        else if (choice == '2')gamecustomizationsmenu();
+        else if (choice == '3') showhighdistances();
         else if (choice == '4') setmenu();
         else if (choice == '5')
         {
@@ -49,7 +43,6 @@ int main()
         else if (choice == '6') break;
     }
 
-    stoplobbysound();
     showcursor(true);
     return 0;
 }

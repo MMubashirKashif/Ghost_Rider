@@ -1,84 +1,93 @@
+#include <stdio.h>
 #include <fstream>
-#include "myconsole.h"
+#include "gamegraphics.h"
 #include "globalvariables.h"
 #include "gamefunctions.h"
 #include "scores.h"
 
-using namespace std;
-
-// Loads score records and keeps the five highest values for each valid difficulty level.
-// It zeroes the table, reads level/value pairs, validates levels, and inserts each value in rank order.
-void loadscores(int scores[3][5])
+// Zeroes the table, reads valid difficulty/distance pairs, and inserts records to keep each level's five longest distances.
+void loaddistances(int distances[3][5])
 {
     int i, j, level, value;
     for (i = 0; i < 3; i++)
         for (j = 0; j < 5; j++)
-            scores[i][j] = 0;
-    ifstream input("highscores.txt");
-    while (input >> level >> value)
+            distances[i][j] = 0;
+    FILE* input = NULL;
+    if (fopen_s(&input, "highscores.txt", "r") == 0 && input != NULL)
     {
-        if (level >= 0 && level <= 2)
+        while (fscanf_s(input, "%d %d", &level, &value) == 2)
         {
-            for (i = 0; i < 5; i++)
+            if (level >= 0 && level <= 2)
             {
-                if (value > scores[level][i])
+                for (i = 0; i < 5; i++)
                 {
-                    for (j = 4; j > i; j--) 
-                        scores[level][j] = scores[level][j - 1];
-                    scores[level][i] = value;
-                    i = 5;
+                    if (value > distances[level][i])
+                    {
+                        for (j = 4; j > i; j--)
+                            distances[level][j] = distances[level][j - 1];
+                        distances[level][i] = value;
+                        i = 5;
+                    }
                 }
             }
         }
+        fclose(input);
     }
-    input.close();
 }
 
-// Inserts the current score into its difficulty ranking and rewrites the score file.
-// It loads rankings, shifts lower entries to insert the score, then writes positive scores for all levels.
-void savescore()
+// Loads the top-five tables and returns the greatest saved distance across difficulties, or zero if none exist.
+int gethighestdistance()
 {
-    int scores[3][5], i, j, level;
-    loadscores(scores);
+    int distances[3][5], highest = 0;
+    loaddistances(distances);
+    for (int level = 0; level < 3; level++)
+        for (int rank = 0; rank < 5; rank++)
+            if (distances[level][rank] > highest)
+                highest = distances[level][rank];
+    return highest;
+}
+
+// Truncates highscores.txt so the next distance-leaderboard load returns zero-filled rankings.
+void clearhighdistances()
+{
+    FILE* output = NULL;
+    if (fopen_s(&output, "highscores.txt", "w") == 0 && output != NULL)
+        fclose(output);
+}
+
+// Inserts the current run's distance in its difficulty ranking, shifts lower entries, and rewrites only positive records.
+void savedistance()
+{
+    int distances[3][5], i, j, level;
+    if (dist <= 0 || diff < 0 || diff > 2)
+        return;
+
+    loaddistances(distances);
     for (i = 0; i < 5; i++)
     {
-        if (score > scores[diff][i])
+        if (dist > distances[diff][i])
         {
             for (j = 4; j > i; j--) 
-                scores[diff][j] = scores[diff][j - 1];
-            scores[diff][i] = score;
+                distances[diff][j] = distances[diff][j - 1];
+            distances[diff][i] = dist;
             i = 5;
         }
     }
-    ofstream output("highscores.txt");
+    FILE* output = NULL;
+    if (fopen_s(&output, "highscores.txt", "w") != 0 || output == NULL)
+        return;
     for (level = 0; level < 3; level++)
         for (i = 0; i < 5; i++)
-            if (scores[level][i] > 0) 
-                output << level << " " << scores[level][i] << '\n';
-    output.close();
+            if (distances[level][i] > 0)
+                fprintf_s(output, "%d %d\n", level, distances[level][i]);
+    fclose(output);
 }
 
-// Loads and displays the top five scores for each difficulty, then waits for a key.
-// It loads rankings, writes each level's five rows at fixed screen positions, and waits for input.
-void showscores()
+// Loads the top-five distance table, displays it with the themed renderer, and waits for input to return.
+void showhighdistances()
 {
-    int scores[3][5], level, i;
-    char line[30];
-    loadscores(scores); ClearScreen();
-    writeat(35, 3, "TOP 5 HIGH SCORES");
-    writeat(15, 7, "Easy");
-    writeat(45, 7, "Medium");
-    writeat(75, 7, "Hard");
-    for (level = 0; level < 3; level++)
-        for (i = 0; i < 5; i++)
-        {
-            numtext(line, scores[level][i]);
-            if (level == 0)
-                writeat(15, 9 + i * 2, line);
-            else if (level == 1)
-                writeat(45, 9 + i * 2, line);
-            else
-                writeat(75, 9 + i * 2, line);
-        }
-    writeat(30, 23, "Press any key to return"); waitkey();
+    int distances[3][5];
+    loaddistances(distances);
+    drawhighdistances(distances);
+    waitkey();
 }

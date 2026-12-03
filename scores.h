@@ -1,8 +1,10 @@
 #ifndef scoresguard
 #define scoresguard
 
-void loadscores(int scores[3][5]);
-void savescore();
-void showscores();
+void loaddistances(int distances[3][5]);
+int gethighestdistance();
+void clearhighdistances();
+void savedistance();
+void showhighdistances();
 
 #endif

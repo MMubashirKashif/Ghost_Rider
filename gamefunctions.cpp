@@ -1,69 +1,25 @@
 #include <windows.h>
-#include <atomic>
-#include <thread>
+#include <windows.h>
 #include "myconsole.h"
 #include "constantvariables.h"
 #include "globalvariables.h"
 #include "gamegraphics.h"
+#include "gamecustomizations.h"
 #include "traffic.h"
 #include "items.h"
 #include "gamemenus.h"
 #include "gamefunctions.h"
 
-DWORD nitroStartTime = 0;
-bool nitroActive = false;
-std::atomic<bool> lobbySoundActive(false);
-std::thread lobbySoundThread;
+unsigned long nitrostarttime = 0;
+bool nitroactive = false;
 
-// Starts the repeating lobby music on a worker thread so menus remain responsive.
-// It plays a short 16-note Beep melody in a loop until stoplobbysound clears its run flag.
-void lobbysound()
-{
-    if (lobbySoundActive.load())
-        return;
-
-    if (lobbySoundThread.joinable())
-        lobbySoundThread.join();
-
-    lobbySoundActive = true;
-    lobbySoundThread = std::thread([]()
-    {
-        const int melody[][2] = {
-            { 523, 220 }, { 659, 220 }, { 784, 220 }, { 659, 220 },
-            { 587, 220 }, { 698, 220 }, { 880, 220 }, { 698, 220 },
-            { 523, 220 }, { 659, 220 }, { 784, 220 }, { 988, 220 },
-            { 880, 220 }, { 784, 220 }, { 659, 220 }, { 523, 220 }
-        };
-
-        while (lobbySoundActive.load())
-        {
-            for (int i = 0; i < 16 && lobbySoundActive.load(); i++)
-            {
-                Beep(melody[i][0], melody[i][1]);
-                Sleep(40);
-            }
-        }
-    });
-}
-
-// Stops lobby music and waits for its worker thread to finish.
-// Clearing the run flag lets playback stop after its current short note, then join safely.
-void stoplobbysound()
-{
-    lobbySoundActive = false;
-    if (lobbySoundThread.joinable())
-        lobbySoundThread.join();
-}
-
-// Plays a short warning tone when the player has insufficient nitro.
-// It calls Beep once with a low frequency and short duration.
+// Plays one short, low-frequency warning tone when the player has insufficient nitro.
 void lessnitrosound()
 {
     Beep(350, 120);
 }
 
-// Plays the ascending tone sequence used when nitro is activated.
-// It calls Beep three times with increasing frequencies to form the cue.
+// Plays an ascending three-note Beep sequence when nitro is activated.
 void nitrosound() {
     Beep(2000, 50);
     
@@ -72,8 +28,7 @@ void nitrosound() {
     Beep(2400, 100);
 }
 
-// Plays the descending game-over sound sequence.
-// It calls Beep repeatedly with changing frequencies and durations.
+// Plays the descending game-over sound using repeated Beep calls with changing frequencies and durations.
 void losingsound() {
     
     Beep(250, 250);
@@ -83,15 +38,13 @@ void losingsound() {
     Beep(300, 800);
 }
 
-// Plays the pickup sound when the player collects an item.
-// It calls Beep twice, increasing the tone frequency for the second note.
+// Plays two rising Beep tones when the player collects an item.
 void pickupsound() {
     Beep(1000, 60);
     Beep(1300, 120);
 }
 
-// Converts an integer to a null-terminated decimal string, including a sign when needed.
-// It extracts digits in reverse order, then copies them backward into the output buffer.
+// Converts an integer, including its sign, to a null-terminated string by reversing extracted decimal digits.
 void numtext(char text[], int value)
 {
     char digits[12];
@@ -125,8 +78,7 @@ void numtext(char text[], int value)
     }
 }
 
-// Joins a prefix, integer value, and suffix into the caller-provided line buffer.
-// It copies each component in sequence, converting the number first with numtext.
+// Joins a prefix, a numtext-converted integer, and a suffix sequentially in the caller-provided line buffer.
 void makeline(char line[], const char first[], int number, const char last[])
 {
     int i = 0, j = 0;
@@ -153,15 +105,13 @@ void makeline(char line[], const char first[], int number, const char last[])
     line[i] = '\0';
 }
 
-// Writes text at the requested console coordinates through the console helper.
-// It forwards the coordinates and text to OutputString.
+// Writes text at the requested console coordinates by forwarding the values to OutputString.
 void writeat(int x, int y, const char text[])
 {
     OutputString(x, y, (char*)text);
 }
 
-// Waits until a key is detected, polling the console input helper.
-// It repeats timed key checks with short sleeps until a nonzero key value arrives.
+// Polls the console input helper with short sleeps until a nonzero key value arrives.
 void waitkey()
 {
     int key = 0;
@@ -172,8 +122,7 @@ void waitkey()
     }
 }
 
-// Marks every traffic car and collectible as inactive for a fresh game.
-// It loops over both fixed-size object arrays and clears each active flag.
+// Loops over the fixed-size traffic and collectible arrays and clears each active flag for a fresh game.
 void clearobjs()
 {
     int i;
@@ -183,22 +132,20 @@ void clearobjs()
         itemactive[i] = 0;
 }
 
-// Resets game state and clears active objects before a new play session.
-// It restores gameplay globals and nitro state to defaults, then calls clearobjs.
+// Restores gameplay and nitro globals to their defaults, then calls clearobjs before a new session.
 void initgame()
 {
     bikelane = 1; speed = 30; fuel = 100; nitro = 0;
-    score = 0; dist = 0; crashes = 0;
-    safetime = 90; invtime = 0;
+    dist = 0; crashes = 0;
+    safetime = 117; invtime = 0;
     carclock = 0; itemclock = 0; fuelclock = 0;
-    roadoff = 0; combo = 0; gameover = 0;
-    nitroStartTime = 0;
-    nitroActive = false;
+    roadoff = 0; gameover = 0;
+    nitrostarttime = 0;
+    nitroactive = false;
     clearobjs();
 }
 
-// Checks lane overlap with active cars and applies crash, invulnerability, or game-over state.
-// It scans active cars in the bike's lane and tests vertical overlap when protection expires.
+// Scans active cars in the bike's lane for vertical overlap and applies crash, invulnerability, or game-over state.
 void checkcrash()
 {
     int i;
@@ -210,7 +157,7 @@ void checkcrash()
             {
                 if (cary[i] + 65 >= playery - 30 && cary[i] <= playery + 45)
                 {
-                    caractive[i] = 0; combo = 0; crashes++;
+                    caractive[i] = 0; crashes++;
                     if (speed < 40 && crashes == 1)
                     {
                         speed = 20; invtime = 60;
@@ -222,8 +169,7 @@ void checkcrash()
     }
 }
 
-// Drains fuel over time and ends the game when the tank is empty.
-// It decrements fuel on each tenth tick, clamps it at zero, and sets gameover when empty.
+// Decrements fuel every tenth tick, clamps it at zero, and sets gameover when the tank empties.
  void updatefuel()
 {
 
@@ -242,41 +188,30 @@ void checkcrash()
     }
 }
 
-// Applies player input, timers, movement progression, spawning, and collision updates for one tick.
-// It handles nitro and controls first, updates counters and distance, then advances objects and collisions.
+// Applies controls and engine limits, boosts current speed by 40 for five seconds with nitro, restores the tune cap, then updates game state.
 void updategame(int key)
 {
-    int maxspeed = 180;
-    bool nitroEnded = false;
+    int maxspeed = getbikemaxspeed();
 
-    if (nitroActive && (DWORD)(GetTickCount() - nitroStartTime) >= 3000)
+    if (nitroactive && GetTickCount() - nitrostarttime >= 5000)
     {
-        nitroActive = false;
-        speed = 180;
-        nitroEnded = true;
+        nitroactive = false;
+        if (speed > maxspeed)
+            speed = maxspeed;
     }
 
-    if (nitroActive)
+    int currentmaxspeed = maxspeed;
+    if (nitroactive)
+        currentmaxspeed += 40;
+    if (key == 'W' || key == 'w' || key == UPKEY)
     {
-        if (key == 'S' || key == 's' || key == DOWNKEY)
-        {
-            nitroActive = false;
-            speed = 180;
-            nitroEnded = true;
-        }
+        speed = speed + 5;
+        if (speed > currentmaxspeed) speed = currentmaxspeed;
     }
-    else if (!nitroEnded)
+    else if (key == 'S' || key == 's' || key == DOWNKEY)
     {
-        if (key == 'W' || key == 'w' || key == UPKEY)
-        {
-            speed = speed + 5;
-            if (speed > maxspeed) speed = maxspeed;
-        }
-        else if (key == 'S' || key == 's' || key == DOWNKEY)
-        {
-            speed = speed - 10;
-            if (speed < 0) speed = 0;
-        }
+        speed = speed - 10;
+        if (speed < 0) speed = 0;
     }
 
     if ((key == 'A' || key == 'a' || key == LEFTKEY) && bikelane > 0)
@@ -284,14 +219,16 @@ void updategame(int key)
     else if ((key == 'D' || key == 'd' || key == RIGHTKEY) && bikelane < 2)
         bikelane++;
 
-    if ((key == 'N' || key == 'n'))
+    if ((key == 'N' || key == 'n') && !nitroactive)
     {
         if (nitro >= 20)
         {
             nitrosound();
-            speed = 220;
-            nitroStartTime = GetTickCount();
-            nitroActive = true;
+            nitrostarttime = GetTickCount();
+            nitroactive = true;
+            speed = speed + 40;
+            if (speed > maxspeed + 40)
+                speed = maxspeed + 40;
             nitro = nitro - 20;
         }
         else
@@ -306,15 +243,11 @@ void updategame(int key)
     if (invtime > 0) 
         invtime--;
     roadoff = roadoff+(speed/8);
-    dist = dist + speed / 25;
-    if (speed >= 100)
-        score++;
-
+    dist = dist + speed / 32;
     spawncar(); movecars(); spawnitem(); moveitems(); checkcrash();
 }
 
-// Initializes and runs the gameplay loop, rendering each tick until the session ends.
-// It polls input, handles pause, updates and draws while active, then restores the cursor and opens game over.
+// Polls input, handles pause, updates and renders each active tick, then restores the cursor and opens game over.
 void playgame()
 {
     int key;

@@ -5,47 +5,40 @@
 #include "scores.h"
 #include "gamemenus.h"
 #include "gamegraphics.h"
+#include "gamecustomizations.h"
 
-// Displays settings and updates difficulty or speed units until Enter is pressed.
-// It polls menu keys, updates global settings, redraws the current selections, and sleeps between checks.
+// Polls menu keys to update difficulty or speed units, redraws the current selections, and exits when Enter is pressed.
 void setmenu()
 {
     int key = 0, done = 0;
     while (done == 0)
     {
-        ClearScreen(); writeat(40, 4, "Game Settings");
-        writeat(35, 8, "1) Easy   2) Medium   3) Hard");
-        writeat(35, 10, "4 Toggle Km/h / Mile/h");
-        writeat(35, 12, "------------------------------------");
-        writeat(35, 18, "Press Enter When Done");
+        drawsettingsmenu(diff, unit);
         key = CheckKeyPressed(30);
         if (key == '1') diff = 0;
         else if (key == '2') diff = 1;
         else if (key == '3') diff = 2;
         else if (key == '4') unit = 1 - unit;
+        else if (key == '5')
+        {
+            int confirm = 0;
+            while (confirm == 0)
+            {
+                drawclearhighscoresconfirm();
+                confirm = CheckKeyPressed(50);
+            }
+            if (confirm == 'Y' || confirm == 'y')
+            {
+                clearhighdistances();
+                resetenginetune();
+            }
+        }
         else if (key == VK_RETURN) done = 1;
-        if (diff == 0) {
-            writeat(35, 14, "Current Difficulty Level = Easy");
-        }
-        else if (diff == 1) {
-            writeat(35, 14, "Current Difficulty Level = Medium");
-        }
-        else if (diff == 2) {
-            writeat(35, 14, "Current Difficulty Level = Hard");
-        }
-        if (unit == 0) {
-            writeat(35, 16, "Current Speed Unit = Km/h");
-        }
-        else if (unit == 1) {
-            writeat(35, 16, "Current Speed Unit = Mile/h");
-        }
-
         Sleep(300);
     }
 }
 
-// Pauses gameplay until Enter resumes or Escape marks the game as over.
-// It displays pause choices and polls input until it resumes or sets gameover on Escape.
+// Displays pause choices and polls input until Enter resumes or Escape sets gameover.
 void pausemenu()
 {
     int key = 0, done = 0;
@@ -64,21 +57,20 @@ void pausemenu()
     }
 }
 
-// Saves the final score and displays game-over options until the player returns.
-// It saves once, redraws the result screen, and handles Enter or the high-score key in a loop.
+// Saves the final distance once, redraws game-over results, and handles Enter or the distance-leaderboard key until return.
 void overmenu()
 {
     losingsound();
     int key = 0, done = 0;
-    savescore();
+    savedistance();
     while (done == 0)
     {
-        drawgameover(score, dist);
+        drawgameover(dist);
         key = CheckKeyPressed(25);
         if (key == VK_RETURN)
             done = 1;
         else if (key == 'H' || key == 'h') 
-            showscores();
+            showhighdistances();
         Sleep(15);
     }
 }

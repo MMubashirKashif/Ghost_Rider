@@ -4,8 +4,7 @@
 #include "globalvariables.h"
 #include "traffic.h"
 
-// Spawns a car at the difficulty-dependent interval when a lane has enough clearance.
-// It counts ticks, finds an inactive slot, checks a random lane for spacing, then initializes the car.
+// Counts the difficulty-dependent spawn interval, finds an inactive slot, checks a random lane's spacing, and initializes a car if clear.
 void spawncar()
 {
     int interval = 40, i = 0, lane, blocked, j;
@@ -39,15 +38,13 @@ void spawncar()
                 if (rand() % 5 == 0) 
                     cartype[i] = 1;
                 carcolor[i] = colors[rand() % 4];
-                carpassed[i] = 0;
                 caractive[i] = 1;
             }
         }
     }
 }
 
-// Advances active cars, awards points for passing them, and deactivates off-screen cars.
-// It moves active cars at speed/15 pixels per tick, scores each pass once, and removes cars beyond the screen.
+// Moves every active car by speed/15 pixels per tick and clears its active flag once it leaves the screen.
 void movecars()
 {
     int i, movement = speed / 15;
@@ -56,14 +53,6 @@ void movecars()
         if (caractive[i] == 1)
         {
             cary[i] = cary[i] + movement;
-            if (carpassed[i] == 0 && cary[i] > playery + 55)
-            {
-                carpassed[i] = 1; 
-                combo++; 
-                score = score + 10;
-                if (combo >= 3)
-                    score = score + combo * 2;
-            }
             if (cary[i] > screenh)
              caractive[i] = 0;
         }

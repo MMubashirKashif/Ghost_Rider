@@ -4,15 +4,14 @@
 #include "items.h"
 #include"gamefunctions.h"
 
-// Periodically creates a pickup in a lane clear of nearby traffic and cycles its type.
-// It waits for the spawn counter, finds a free slot and safe lane, then assigns type and position.
+// Waits for the spawn counter, finds a free slot and lane clear of nearby traffic, then assigns a cycled pickup type and position.
 void spawnitem()
 {
-    int i = 0, j, lane, candidate, carHeight, blocked;
+    int i = 0, j, lane, candidate, carheight, blocked;
     int position;
-    const int itemSpawnY = 110;
-    const int safetyGap = 45;
-    static int dropCycle = 0;
+    const int itemspawny = 110;
+    const int safetygap = 45;
+    static int dropcycle = 0;
 
     if (itemclock < 100)
         itemclock++;
@@ -31,20 +30,20 @@ void spawnitem()
 
     for (int offset = 0; offset < 3; offset++)
     {
-        int testLane = (candidate + offset) % 3;
+        int testlane = (candidate + offset) % 3;
         blocked = 0;
 
         for (j = 0; j < maxcars; j++)
         {
-            if (caractive[j] == 1 && carlane[j] == testLane)
+            if (caractive[j] == 1 && carlane[j] == testlane)
             {
                 if (cartype[j] == 1)
-                    carHeight = 85;
+                    carheight = 85;
                 else
-                    carHeight = 65;
+                    carheight = 65;
 
-                if (cary[j] < itemSpawnY + 27 + safetyGap &&
-                    cary[j] + carHeight > itemSpawnY - safetyGap)
+                if (cary[j] < itemspawny + 27 + safetygap &&
+                    cary[j] + carheight > itemspawny - safetygap)
                 {
                     blocked = 1;
                     break;
@@ -54,7 +53,7 @@ void spawnitem()
 
         if (!blocked)
         {
-            lane = testLane;
+            lane = testlane;
             break;
         }
     }
@@ -64,20 +63,19 @@ void spawnitem()
 
     itemclock = 0;
     itemlane[i] = lane;
-    itemy[i] = itemSpawnY;
+    itemy[i] = itemspawny;
 
-    position = dropCycle % 10;
+    position = dropcycle % 10;
     if (position == 2 || position == 5 || position == 8)
         itemtype[i] = 1;
     else
         itemtype[i] = 0;
 
-    dropCycle++;
+    dropcycle++;
     itemactive[i] = 1;
 }
 
-// Advances active pickups, removes missed ones, and awards fuel, nitro, and score on collection.
-// It moves each active item at speed/15 to match traffic, then collects or removes it and clamps rewards.
+// Moves active pickups at speed/15, removes missed ones, and awards clamped fuel or nitro when collected.
 void moveitems()
 {
     int i;
@@ -104,7 +102,6 @@ void moveitems()
                         nitro = 100;
                     pickupsound();
                 }
-                score = score + 25; 
                 itemactive[i] = 0;
             }
         }
