@@ -238,14 +238,14 @@ void drawevaluatorprompt(bool rejected)
     beginframe();
     drawroad();
     bufrect(220, 150, 740, 500, gold, panel);
-    buftext(320, 190, 31, "FOR EV ALUATOR", red, panel);
+    buftext(320, 190, 31, "F O R   E V A L U A T O R", red, panel);
     buftext(300, 255, 25, "Will you give full marks ?", white, panel);
     bufrect(300, 315, 660, 360, white, RGB(38, 76, 78));
     buftext(335, 323, 23, "1. YES", white, RGB(38, 76, 78));
     bufrect(300, 375, 660, 420, white, RGB(38, 76, 78));
     buftext(335, 383, 23, "2. NO", white, RGB(38, 76, 78));
     if (rejected)
-        buftext(255, 455, 19, "H ELL NaaH! You W I LL HAVE TO PRESS 1.", yellow, panel);
+        buftext(255, 455, 19, "H E L L    N a a H !   Y o u    H A V E   T O   P R E S S   1.", yellow, panel);
     endframe();
 }
 
