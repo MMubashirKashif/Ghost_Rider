@@ -215,7 +215,7 @@ The main gameplay cycle is coordinated by `playgame()` and `updategame()` in `ga
 
 ## 👥 Project Team
 
-**Ghost Rider was developed by a group of three semester students.**
+**Ghost Rider was developed by a group of three students.**
 
 <div align="center">
 
