@@ -12,8 +12,6 @@
   <img src="https://img.shields.io/badge/Project-Semester%20Final-2E8B57?style=for-the-badge" alt="Semester final project" />
 </p>
 
-*Created as a first-semester university group project at FAST Lahore.*
-
 </div>
 
 ---
@@ -218,7 +216,7 @@ The main gameplay cycle is coordinated by `playgame()` and `updategame()` in `ga
 
 ## 👥 Project Team
 
-**Ghost Rider was developed by a group of three first-semester students at FAST Lahore as their semester final project.**
+**Ghost Rider was developed by a group of three semester students.**
 
 <div align="center">
 
@@ -227,8 +225,6 @@ The main gameplay cycle is coordinated by `playgame()` and `updategame()` in `ga
 | **Muhammad Mubashir** |
 | **Anas Irfan** |
 | **Hamza Imran** |
-
-*First Semester · FAST Lahore · Semester Final Project*
 
 </div>
 
@@ -247,6 +243,6 @@ The main gameplay cycle is coordinated by `playgame()` and `updategame()` in `ga
 
 **Ride fast. Stay sharp. Beat your record.**
 
-*Made with ❤️ by the Ghost Rider project team at FAST Lahore.*
+*Made with ❤️ by the Ghost Rider project team*
 
 </div>
